@@ -1,20 +1,54 @@
 <?php
 require_once('config.php');
-// Obtenim la connexió PDO amb la base de dades.
+
+
 try {
-  $pdo = db();
+    $pdo = db();
 } catch (PDOException $e) {
-  die("Error de connexió a la base de dades: " . $e->getMessage());
+    die("Error de connexió a la base de dades: " . $e->getMessage());
 }
-// Escrivim la consulta SQL que volem executar.
-$sql = 'SELECT id, nom, genere FROM videojocs ORDER BY nom';
-// Executem la consulta utilitzant la connexió PDO.
-$stmt = $pdo->query($sql);
-// Recuperem totes les files retornades per MySQL.
-// Cada fila serà un array associatiu.
-$videojocs = $stmt->fetchAll();
-// Mostrem les dades.
+
+
+
+if (isset($_GET['eliminar'])) {
+    $id_eliminar = (int)$_GET['eliminar'];
+
+
+    try {
+        $sql_delete = 'DELETE FROM videojocs WHERE id = :id';$stmt_delete = $pdo->prepare($sql_delete);
+        $stmt_delete->execute([':id' =>$id_eliminar]);
+
+
+        header("Location: conf.php");
+        exit();
+    } catch (PDOException $e) {
+        die("Error al eliminar: " . $e->getMessage());
+    }
+}
+
+
+
+$sql = 'SELECT id, nom, genere FROM videojocs ORDER BY id';$stmt = $pdo->query($sql);
+$videojocs =$stmt->fetchAll(PDO::FETCH_ASSOC);
+
+echo '<link rel="stylesheet" href="estilos.css">';
+
+
 echo '<h1>Videojocs de MySQL</h1>';
-foreach ($videojocs as $joc) {
-  echo '<p>' . $joc['nom'] . ' (' . $joc['genere'] . ')</p>';
+echo '<p><a href="crear_personaje.php"><button type="button">+ Afegir nou</button></a></p>';
+
+
+foreach ($videojocs as$joc) {
+    $nom = $joc['nom'];
+    $genere = $joc['genere'];
+    $id = $joc['id'];
+
+
+    echo '<p>';
+    echo $nom . ' (' .$genere . ') ';
+    echo '<a href="detalles_personaje.php?id=' . $id . '"><button type="button">Detalles</button></a> ';
+    echo '<a href="editar_personaje.php?id=' . $id . '"><button type="button">Editar</button></a> ';
+    echo '<a href="conn.php?eliminar=' . $id . '" onclick="return confirm(\'¿Seguro que quieres eliminarlo?\');"><button type="button">Eliminar</button></a>';
+    echo '</p>';
 }
+?>

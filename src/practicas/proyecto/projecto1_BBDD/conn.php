@@ -35,18 +35,17 @@ $anuncios = $stmt->fetchAll();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
     <title>Resell - Catálogo de Anuncios</title>
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilos.css?v=3">
 </head>
 <body>
     <header class="header">
         <div class="header-contenido">
             <a href="index.php" class="logo">Re<span>sell</span></a>
             <nav class="nav">
-                <a href="publicar.php" class="btn-anadir">Publicar anuncio</a>
+                <a href="añadir.php" class="btn-anadir">Publicar anuncio</a>
             </nav>
         </div>
     </header>
-
 
     <h1>Catálogo de Anuncios</h1>
     
@@ -54,11 +53,17 @@ $anuncios = $stmt->fetchAll();
         <?php if (count($anuncios) > 0): ?>
             <?php foreach ($anuncios as $anuncio): ?>
                 <div class="tarjeta">
-                    <img src="<?php echo ($anuncio['img'] ?? ''); ?>" alt="<?php echo ($anuncio['titulo'] ?? ''); ?>">
-                    <p class="marca"><?php echo ($anuncio['nombre_categoria'] ?? 'Sin categoría'); ?></p>
-                    <h2 class="modelo"><?php echo ($anuncio['titulo'] ?? ''); ?></h2>
+                    <img src="<?php echo $anuncio['img'] ?? ''; ?>" alt="<?php echo $anuncio['titulo'] ?? ''; ?>">
+                    <p class="marca"><?php echo $anuncio['nombre_categoria'] ?? 'Sin categoría'; ?></p>
+                    <h2 class="modelo"><?php echo $anuncio['titulo'] ?? ''; ?></h2>
                     <div class="detalles">
-                        <span class="precio"><?php echo ($anuncio['precio'] ?? '0'); ?> €</span>
+                        <span class="precio"><?php echo $anuncio['precio'] ?? '0'; ?> €</span>
+                    </div>
+                    
+                    <!-- Botones de acción -->
+                    <div class="acciones">
+                        <a href="detalle.php?id=<?php echo $anuncio['id']; ?>" class="btn-detalle">Ver detalle</a>
+                        <a href="eliminar.php?id=<?php echo $anuncio['id']; ?>" class="btn-eliminar">Eliminar</a>
                     </div>
                 </div>
             <?php endforeach; ?>
