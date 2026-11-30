@@ -36,6 +36,42 @@ $anuncios = $stmt->fetchAll();
     <link rel="stylesheet" href="styles.css">
     <title>Resell - Catálogo de Anuncios</title>
     <link rel="stylesheet" href="estilos.css?v=3">
+    <style>
+        .filtro-pills {
+            max-width: 1200px;
+            margin: 0 auto 28px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .pill {
+            padding: 9px 18px;
+            border-radius: 999px;
+            background-color: #1b2130;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #9aa3b2;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .pill:hover {
+            color: #f3f5f8;
+            border-color: rgba(124, 92, 255, 0.5);
+            background-color: #191f2e;
+        }
+
+        .pill.activa {
+            background-color: #7c5cff;
+            border-color: #7c5cff;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(124, 92, 255, 0.35);
+        }
+    </style>
 </head>
 <body>
     <header class="header">
@@ -48,6 +84,13 @@ $anuncios = $stmt->fetchAll();
     </header>
 
     <h1>Catálogo de Anuncios</h1>
+
+    <div class="filtro-pills">
+        <a href="?" class="pill <?php echo ($categoriaId === '') ? 'activa' : ''; ?>">Todas</a>
+        <?php foreach ($categorias as $cat): ?>
+            <a href="?categoria=<?php echo $cat['id']; ?>" class="pill <?php echo ($categoriaId == $cat['id']) ? 'activa' : ''; ?>"><?php echo $cat['nombre']; ?>
+            </a><?php endforeach; ?>
+    </div>
     
     <div class="catalogo">
         <?php if (count($anuncios) > 0): ?>
@@ -60,9 +103,8 @@ $anuncios = $stmt->fetchAll();
                         <span class="precio"><?php echo $anuncio['precio'] ?? '0'; ?> €</span>
                     </div>
                     
-                    <!-- Botones de acción -->
                     <div class="acciones">
-                        <a href="detalle.php?id=<?php echo $anuncio['id']; ?>" class="btn-detalle">Ver detalle</a>
+                        <a href="detalles.php?id=<?php echo $anuncio['id']; ?>" class="btn-detalle">Ver detalle</a>
                         <a href="eliminar.php?id=<?php echo $anuncio['id']; ?>" class="btn-eliminar">Eliminar</a>
                     </div>
                 </div>

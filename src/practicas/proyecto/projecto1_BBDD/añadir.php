@@ -2,7 +2,7 @@
 require_once('config.php');
     $pdo = db();
 
-// Cargar categorías desde la BD para el selector
+
 $stmtCat = $pdo->query('SELECT id, nombre FROM categorias ORDER BY nombre ASC');
 $categorias = $stmtCat->fetchAll();
 
@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'img' => $img
             ]);
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="es">
