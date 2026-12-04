@@ -31,6 +31,17 @@ if (isset($_GET['eliminar'])) {
 $sql = 'SELECT id, nom, genere FROM videojocs ORDER BY id';$stmt = $pdo->query($sql);
 $videojocs =$stmt->fetchAll(PDO::FETCH_ASSOC);
 
+if (!isset($_SESSION['usuari_email'])) {
+    header('Location: login.php');
+    exit();
+}
+
+
+if (($_SESSION['usuari_rol'] ?? '') === "admin") {
+    header('Location: personatges.php');
+    exit();
+}
+
 echo '<link rel="stylesheet" href="estilos.css">';
 
 
