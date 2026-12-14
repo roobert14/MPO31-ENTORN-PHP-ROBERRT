@@ -1,6 +1,7 @@
 <?php
 require_once('config.php');
 
+$esAdmin = isset($_SESSION['usuari_rol']) && $_SESSION['usuari_rol'] === 'admin';
 
 try {
     $pdo = db();
@@ -8,13 +9,10 @@ try {
     die("Error de connexió a la base de dades: " . $e->getMessage());
 }
 
-
 $stmtCat = $pdo->query('SELECT id, nombre FROM categorias');
 $categorias = $stmtCat->fetchAll();
 
-
 $categoriaId = $_GET['categoria'] ?? '';
-
 
 if ($categoriaId !== '') {
     $sql = 'SELECT a.*, c.nombre AS nombre_categoria FROM anuncios a LEFT JOIN categorias c ON a.categoria_id = c.id WHERE a.categoria_id = :categoria_id';
@@ -24,7 +22,6 @@ if ($categoriaId !== '') {
     $sql = 'SELECT a.*, c.nombre AS nombre_categoria FROM anuncios a LEFT JOIN categorias c ON a.categoria_id = c.id';
     $stmt = $pdo->query($sql);
 }
-
 
 $anuncios = $stmt->fetchAll();
 ?>
@@ -37,8 +34,15 @@ $anuncios = $stmt->fetchAll();
     <title>Resell - Catálogo de Anuncios</title>
     <link rel="stylesheet" href="estilos.css?v=3">
     <style>
+        /* Tarjetas más anchas (3 columnas en pantalla grande en vez de 4) */
+        .catalogo {
+            max-width: 1320px;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.75rem;
+        }
+
         .filtro-pills {
-            max-width: 1200px;
+            max-width: 1320px;
             margin: 0 auto 28px auto;
             padding: 0 20px;
             display: flex;
@@ -71,6 +75,45 @@ $anuncios = $stmt->fetchAll();
             color: #ffffff;
             box-shadow: 0 4px 14px rgba(124, 92, 255, 0.35);
         }
+
+        /* Los 3 botones iguales, en una sola línea y mismo estilo */
+        .acciones {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 1.15rem 1.2rem;
+        }
+
+        .acciones a,
+        .btn-detalle,
+        .btn-editar,
+        .btn-eliminar {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            height: 38px;
+            padding: 0 10px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-editar {
+            background-color: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.32);
+            color: #fbbf24;
+        }
+
+        .btn-editar:hover {
+            background-color: #f59e0b;
+            border-color: #f59e0b;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 <body>
@@ -88,8 +131,8 @@ $anuncios = $stmt->fetchAll();
     <div class="filtro-pills">
         <a href="?" class="pill <?php echo ($categoriaId === '') ? 'activa' : ''; ?>">Todas</a>
         <?php foreach ($categorias as $cat): ?>
-            <a href="?categoria=<?php echo $cat['id']; ?>" class="pill <?php echo ($categoriaId == $cat['id']) ? 'activa' : ''; ?>"><?php echo $cat['nombre']; ?>
-            </a><?php endforeach; ?>
+            <a href="?categoria=<?php echo $cat['id']; ?>" class="pill <?php echo ($categoriaId == $cat['id']) ? 'activa' : ''; ?>"><?php echo $cat['nombre']; ?></a>
+        <?php endforeach; ?>
     </div>
     
     <div class="catalogo">
@@ -105,7 +148,10 @@ $anuncios = $stmt->fetchAll();
                     
                     <div class="acciones">
                         <a href="detalles.php?id=<?php echo $anuncio['id']; ?>" class="btn-detalle">Ver detalle</a>
-                        <a href="eliminar.php?id=<?php echo $anuncio['id']; ?>" class="btn-eliminar">Eliminar</a>
+                        <?php if ($esAdmin): ?>
+                            <a href="editar.php?id=<?php echo $anuncio['id']; ?>" class="btn-editar">Editar</a>
+                            <a href="eliminar.php?id=<?php echo $anuncio['id']; ?>" class="btn-eliminar">Eliminar</a>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php endforeach; ?>

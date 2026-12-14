@@ -39,7 +39,7 @@ if (!$anuncio) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="estilos.css?v=3">
-    <title>Resell - <?php echo htmlspecialchars($anuncio['titulo']); ?></title>
+    <title>Resell - <?php echo $anuncio['titulo']; ?></title>
     <style>
         .detalle-contenedor {
             max-width: 900px;
@@ -188,7 +188,7 @@ if (!$anuncio) {
                 <a href="conn.php" class="btn-volver">Volver al catálogo</a>
                 <a href="index.php?eliminar=<?php echo $anuncio['id']; ?>" 
                    class="btn-borrar"
-                   onclick="return confirm('¿Seguro que quieres eliminar este anuncio?')">
+                   onclick="">
                    Eliminar
                 </a>
             </div>

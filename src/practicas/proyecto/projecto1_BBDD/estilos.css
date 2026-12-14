@@ -228,7 +228,6 @@ h1 {
   font-weight: 650;
   line-height: 1.35;
   color: var(--text-main);
-  /* Limita a 2 líneas para mantener la rejilla alineada */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -237,7 +236,7 @@ h1 {
 
 .detalles {
   margin-top: auto;
-  padding: 1rem 1.15rem 1.2rem;
+  padding: 1rem 1.15rem 0.85rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -253,25 +252,27 @@ h1 {
 /* ==========================================
    BOTONES DE ACCIÓN EN TARJETA
    ========================================== */
-.detalles {
-  padding-bottom: 0.85rem; /* Ajuste leve para equilibrar el espacio con los botones */
-}
-
 .acciones {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.45rem;
   padding: 0 1.15rem 1.2rem;
 }
 
 .btn-detalle,
+.btn-editar,
 .btn-eliminar {
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  height: 36px;
+  padding: 0 0.5rem;
   text-align: center;
   text-decoration: none;
-  font-size: 0.86rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.58rem 0.85rem;
   border-radius: var(--radius-sm);
   transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
@@ -291,6 +292,21 @@ h1 {
   transform: translateY(-1px);
 }
 
+/* Botón Editar (estilo ámbar sutil a juego con el tema) */
+.btn-editar {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.btn-editar:hover {
+  background-color: #f59e0b;
+  color: #ffffff;
+  border-color: #f59e0b;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+  transform: translateY(-1px);
+}
+
 /* Botón Eliminar (estilo peligro sutil que se activa al pasar el ratón) */
 .btn-eliminar {
   background-color: rgba(239, 68, 68, 0.1);
@@ -307,6 +323,7 @@ h1 {
 }
 
 .btn-detalle:active,
+.btn-editar:active,
 .btn-eliminar:active {
   transform: translateY(0);
 }
